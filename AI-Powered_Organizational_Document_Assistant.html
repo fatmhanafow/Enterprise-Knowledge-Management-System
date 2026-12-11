@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana — AI-Powered Organizational Document Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- Reset & Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0f19;
+      --bg-alt: #111827;
+      --card: #151c2c;
+      --card-hover: #1a2338;
+      --border: #232d42;
+      --text: #e6e9f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.35);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-2); }
+
+    /* ---------- Layout ---------- */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--bg-alt); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 100px 0 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      background: rgba(21,28,44,0.6);
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-weight: 400;
+    }
+    .hero .quote {
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-size: 0.98rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      text-align: left;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-grad);
+      color: #0b0f19;
+      box-shadow: 0 6px 20px rgba(56,189,248,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(56,189,248,0.35); color: #0b0f19; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--card); color: var(--text); }
+
+    /* ---------- Tech Badges ---------- */
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 36px;
+    }
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: border-color .2s, color .2s;
+    }
+    .tech-badge:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ---------- Section Headers ---------- */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ---------- Feature Cards ---------- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56,189,248,0.4);
+      box-shadow: var(--shadow);
+    }
+    .feature-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1a2338 0%, #111827 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feature-media .placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .feature-media .placeholder svg { opacity: 0.4; }
+    .feature-media .badge-num {
+      position: absolute;
+      top: 12px; left: 12px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .feature-body h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .feature-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .feature-body ul li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .feature-body ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 9px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .demo-link:hover { gap: 10px; }
+
+    /* ---------- Demo Section ---------- */
+    .demo-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .demo-section .demo-text h2 { font-size: 2rem; margin-bottom: 16px; }
+    .demo-section .demo-text p { color: var(--text-muted); margin-bottom: 16px; }
+    .demo-section .demo-text ol {
+      padding-left: 20px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .demo-section .demo-text ol li { margin-bottom: 6px; }
+    .demo-preview {
+      aspect-ratio: 16 / 10;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .demo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .demo-preview .placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Tech Table ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead { background: var(--card); }
+    th, td {
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-weight: 600; color: var(--text); }
+    td { color: var(--text-muted); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(56,189,248,0.04); }
+    td code, .code-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: rgba(56,189,248,0.1);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* ---------- Lists / Info Blocks ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-card ul { list-style: none; padding: 0; }
+    .info-card ul li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .info-card ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+      top: 2px;
+    }
+    .info-card.warning { border-color: rgba(251,191,36,0.3); }
+    .info-card.warning h3 { color: #fbbf24; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 48px 0 40px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    footer .footer-brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    footer p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 6px; }
+    footer .built {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0.7;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      .demo-section { grid-template-columns: 1fr; gap: 32px; }
+      section { padding: 56px 0; }
+      .hero { padding: 72px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Early-stage development &amp; evaluation
+      </div>
+      <h1>Dana</h1>
+      <p class="subtitle">AI-Powered Organizational Document Assistant</p>
+      <p class="quote">
+        Dana is an early-stage organizational knowledge assistant designed to make information stored in organizational documents easier to access and use. It provides a centralized environment for document management, document-based question answering, and user access and usage management.
+      </p>
+      <div class="hero-actions">
+        <a href="#features" class="btn btn-primary">Explore Features ↓</a>
+        <a href="YOUR_DEMO_URL" class="btn btn-ghost" target="_blank" rel="noopener">▶ View Live Demo</a>
+      </div>
+
+      <!-- Tech Badges -->
+      <div class="tech-badges">
+        <span class="tech-badge">⚡ Backend · FastAPI</span>
+        <span class="tech-badge">⚛ Frontend · React 19</span>
+        <span class="tech-badge">🧠 Vector DB · ChromaDB</span>
+        <span class="tech-badge">🔗 Orchestration · LangGraph</span>
+        <span class="tech-badge">🐘 Database · PostgreSQL</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-header">
+        <h2>Overview</h2>
+        <p>Organizations store valuable information across documents and files. Finding relevant information often requires manually searching through multiple sources. Dana aims to simplify this process by combining document management with AI-powered question answering.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Current Features</h2>
+        <p>A centralized environment for document management, question answering, and access control.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <!-- Feature 1 -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <!-- Replace src with your image URL -->
+            <img src="YOUR_IMAGE_URL_1" alt="Document-Based Question Answering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Add your image URL</span>
+            </div>
+            <span class="badge-num">1</span>
+          </div>
+          <div class="feature-body">
+            <h3>Document-Based Question Answering</h3>
+            <ul>
+              <li>Ask natural-language questions about available documents.</li>
+              <li>Retrieve relevant information from document collections.</li>
+              <li>Generate answers based on retrieved document content.</li>
+              <li>Display source references in supported workflows.</li>
+            </ul>
+            <a href="YOUR_DEMO_URL" class="demo-link" target="_blank" rel="noopener">View demo →</a>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="YOUR_IMAGE_URL_2" alt="Document Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Add your image URL</span>
+            </div>
+            <span class="badge-num">2</span>
+          </div>
+          <div class="feature-body">
+            <h3>Document Management</h3>
+            <ul>
+              <li>Upload documents.</li>
+              <li>Browse and manage stored files.</li>
+              <li>Replace and delete documents in supported workflows.</li>
+              <li>Use a centralized document library.</li>
+            </ul>
+            <a href="YOUR_DEMO_URL" class="demo-link" target="_blank" rel="noopener">View demo →</a>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="YOUR_IMAGE_URL_3" alt="User Access and Usage Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Add your image URL</span>
+            </div>
+            <span class="badge-num">3</span>
+          </div>
+          <div class="feature-body">
+            <h3>User Access &amp; Usage Management</h3>
+            <ul>
+              <li>Manage user access through the application.</li>
+              <li>Monitor message quotas.</li>
+              <li>Monitor file quotas through the dashboard.</li>
+            </ul>
+            <a href="YOUR_DEMO_URL" class="demo-link" target="_blank" rel="noopener">View demo →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO ===== -->
+  <section id="demo">
+    <div class="container">
+      <div class="demo-section">
+        <div class="demo-text">
+          <h2>Demo</h2>
+          <p>The current demo focuses on the following workflows:</p>
+          <ol>
+            <li>Uploading documents.</li>
+            <li>Managing the document library.</li>
+            <li>Asking questions about document content.</li>
+            <li>Reviewing generated answers and available source references.</li>
+            <li>Managing user access.</li>
+            <li>Monitoring message and file quotas.</li>
+          </ol>
+          <p>A working demo should be used to evaluate the current application behavior.</p>
+          <a href="YOUR_DEMO_URL" class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:12px;">▶ Open Demo</a>
+        </div>
+        <div class="demo-preview">
+          <!-- Replace src with your demo screenshot URL -->
+          <img src="YOUR_DEMO_IMAGE_URL" alt="Dana Demo Preview" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Add demo screenshot URL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH STACK ===== -->
+  <section id="tech">
+    <div class="container">
+      <div class="section-header">
+        <h2>Technology Stack</h2>
+        <p>The core components powering Dana's document intelligence pipeline.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Technology</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Frontend</td><td><code>React, Vite</code></td></tr>
+            <tr><td>Backend</td><td><code>Python, FastAPI</code></td></tr>
+            <tr><td>Workflow Orchestration</td><td><code>LangGraph</code></td></tr>
+            <tr><td>Vector Database</td><td><code>ChromaDB</code></td></tr>
+            <tr><td>Retrieval</td><td><code>Vector Search + BM25</code></td></tr>
+            <tr><td>Retrieval Fusion</td><td><code>Weighted Reciprocal Rank Fusion (RRF)</code></td></tr>
+            <tr><td>Embedding Model</td><td><code>BGE-M3</code></td></tr>
+            <tr><td>Persian Text Processing</td><td><code>Hazm</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARCHITECTURE ===== -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <h2>High-Level Architecture</h2>
+        <p>Agentic RAG pipeline with hybrid retrieval and LLM judging.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🏗️ System Flow</h3>
+          <ul>
+            <li>React + Vite Frontend → <code>/api/v1</code> → FastAPI Backend</li>
+            <li>JWT / Role Dependencies for auth</li>
+            <li>RAG · File · Workspace Services</li>
+            <li>PostgreSQL for structured data</li>
+            <li>Uploads &amp; caches on disk</li>
+            <li>LangGraph Workflow for orchestration</li>
+            <li>Hybrid Retrieval via ChromaDB + BM25 Cache</li>
+            <li>LLM Provider for generation</li>
+            <li>Background Indexer → Chroma / BM25 / PG</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>🧠 Answer Flow (Agentic RAG)</h3>
+          <ul>
+            <li>User Query → Retrieve (Dense + BM25)</li>
+            <li>Filter by accessible uploads</li>
+            <li>Agent Decision LLM</li>
+            <li>↳ Rewrite → re-retrieve</li>
+            <li>↳ Ask / Request Doc → clarification session</li>
+            <li>↳ Generate → Answer + Citations</li>
+            <li>↳ Insufficient evidence → Abstain</li>
+            <li>LLM Judge → Pass ≥2 metrics → Approved</li>
+            <li>Fail → Abstain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIMITATIONS ===== -->
+  <section id="limitations">
+    <div class="container">
+      <div class="section-header">
+        <h2>Current Limitations</h2>
+        <p>Dana is an early-stage product. The following capabilities are not currently available as working demo features.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card warning">
+          <h3>⚠️ Not Yet Available</h3>
+          <ul>
+            <li>Production-ready integrations with Jira or other enterprise systems.</li>
+            <li>Automatic knowledge extraction from employee conversations.</li>
+            <li>Automated identification of organizational knowledge gaps.</li>
+            <li>A complete knowledge review and approval workflow.</li>
+            <li>Automated knowledge recommendations during decision-making.</li>
+            <li>A complete organizational knowledge management lifecycle.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>🔒 Security &amp; Deployment</h3>
+          <ul>
+            <li>Authentication and authorization.</li>
+            <li>Document-level access enforcement.</li>
+            <li>Data storage and retention policies.</li>
+            <li>External AI service dependencies and data transfer.</li>
+            <li>Logging and auditability.</li>
+            <li>Backup and recovery.</li>
+            <li>Deployment architecture and operational monitoring.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-header">
+        <h2>Roadmap</h2>
+        <p>Potential areas for further evaluation and development. Roadmap items are development directions, not currently available features.</p>
+      </div>
+      <div class="features-grid">
+        <div class="info-card">
+          <h3>🎯 Quality</h3>
+          <ul>
+            <li>Improving retrieval and answer quality.</li>
+            <li>Expanding document processing capabilities.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>🛡️ Control</h3>
+          <ul>
+            <li>Strengthening access control and administration.</li>
+            <li>Improving reliability and operational observability.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>🔌 Integrations</h3>
+          <ul>
+            <li>Evaluating integrations with organizational systems.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Dana</div>
+      <p>An early-stage organizational document assistant.</p>
+      <p style="font-size:0.8rem; opacity:0.6; max-width:600px; margin:12px auto 0;">
+        No license has been specified yet. Do not assume that this repository is open source or that its code may be reused without permission.
+      </p>
+      <div class="built">Built with FastAPI · React · LangGraph · ChromaDB · BM25 · BAAI/bge-m3</div>
+    </div>
+  </footer>
+
+</body>
+</html>
