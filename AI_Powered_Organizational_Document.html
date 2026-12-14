@@ -321,6 +321,20 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
   .footer-row{display:block}
   .disclaimer{text-align:right;margin-top:16px}
 }
+
+/* ---------- FEATURE IMAGES: full, uncropped ---------- */
+.feature-grid{grid-template-columns:1fr;gap:28px}
+.feature{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center}
+.feature:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.feature:nth-child(even) .feature-art{order:2}
+.feature-art{height:auto;min-height:190px;align-self:stretch;background:var(--c-10);padding:16px}
+.feature-art:after{display:none}
+.feature-art a{display:block}
+.feature-art img{position:static;display:block;width:auto;height:auto;max-width:100%;margin:auto;object-fit:contain;border-radius:var(--r-md);box-shadow:var(--shadow-tiny)}
+@media(max-width:900px){
+  .feature,.feature:nth-child(even){grid-template-columns:1fr}
+  .feature:nth-child(even) .feature-art{order:0}
+}
 </style>
 </head>
 <body>
@@ -408,7 +422,7 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
 
     <article class="feature">
       <div class="feature-art">
-        <img src="assests/featurs/chatpage.jpg" alt="جست‌وجو و پرسش‌وپاسخ با اسناد" onerror="this.style.display='none';" />
+        <a href="assests/featurs/chatpage.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/chatpage.jpg" alt="جست‌وجو و پرسش‌وپاسخ با اسناد" onerror="this.style.display='none';" /></a>
         <span class="badge-num">۱</span>
       </div>
       <div class="feature-body">
@@ -425,7 +439,7 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
 
     <article class="feature">
       <div class="feature-art">
-        <img src="assests/featurs/Document_Management.jpg" alt="استخراج ساختاریافته اطلاعات" onerror="this.style.display='none';" />
+        <a href="assests/featurs/Document_Management.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/Document_Management.jpg" alt="استخراج ساختاریافته اطلاعات" onerror="this.style.display='none';" /></a>
         <span class="badge-num">۲</span>
       </div>
       <div class="feature-body">
@@ -441,7 +455,7 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
 
     <article class="feature">
       <div class="feature-art">
-        <img src="assests/featurs/dashboard.jpg" alt="سازمان‌دهی و مرور دانش مستند" onerror="this.style.display='none';" />
+        <a href="assests/featurs/dashboard.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/dashboard.jpg" alt="سازمان‌دهی و مرور دانش مستند" onerror="this.style.display='none';" /></a>
         <span class="badge-num">۳</span>
       </div>
       <div class="feature-body">
@@ -457,7 +471,7 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
 
     <article class="feature">
       <div class="feature-art">
-        <img src="assests/featurs/ans_from_doc.jpg" alt="پاسخ‌های قابل بررسی" onerror="this.style.display='none';" />
+        <a href="assests/featurs/ans_from_doc.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/ans_from_doc.jpg" alt="پاسخ‌های قابل بررسی" onerror="this.style.display='none';" /></a>
         <span class="badge-num">۴</span>
       </div>
       <div class="feature-body">
