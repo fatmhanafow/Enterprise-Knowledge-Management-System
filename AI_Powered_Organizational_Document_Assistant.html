@@ -11,18 +11,27 @@
     /* ---------- Reset & Base ---------- */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #0b0f19;
-      --bg-alt: #111827;
-      --card: #151c2c;
-      --card-hover: #1a2338;
-      --border: #232d42;
-      --text: #e6e9f0;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      /* Product palette */
+      --olive: #5F6D5B;
+      --olive-dark: #4a5647;
+      --olive-darker: #3a4438;
+      --olive-light: #7d8c78;
+      --cream: #EAE2CF;
+      --cream-light: #f4efe2;
+      --cream-card: #f9f6ee;
+      --cream-border: #d8cfb8;
+
+      --bg: var(--cream);
+      --bg-alt: #e3dac4;
+      --card: var(--cream-card);
+      --border: var(--cream-border);
+      --text: #2e352c;
+      --text-muted: #5f665c;
+      --accent: var(--olive);
+      --accent-2: var(--olive-dark);
+      --accent-grad: linear-gradient(135deg, #5F6D5B 0%, #7d8c78 100%);
       --radius: 16px;
-      --shadow: 0 8px 30px rgba(0,0,0,0.35);
+      --shadow: 0 8px 30px rgba(60, 70, 58, 0.15);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -46,6 +55,7 @@
       padding: 100px 0 80px;
       text-align: center;
       overflow: hidden;
+      background: linear-gradient(180deg, #f4efe2 0%, #EAE2CF 100%);
     }
     .hero::before {
       content: '';
@@ -53,7 +63,7 @@
       top: -200px; left: 50%;
       transform: translateX(-50%);
       width: 800px; height: 800px;
-      background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 60%);
+      background: radial-gradient(circle, rgba(95,109,91,0.18) 0%, transparent 60%);
       pointer-events: none;
     }
     .hero-badge {
@@ -66,14 +76,14 @@
       font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 24px;
-      background: rgba(21,28,44,0.6);
+      background: rgba(249,246,238,0.8);
       backdrop-filter: blur(8px);
     }
     .hero-badge .dot {
       width: 8px; height: 8px;
       border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 10px #fbbf24;
+      background: #d99a2b;
+      box-shadow: 0 0 10px #d99a2b;
     }
     .hero h1 {
       font-size: clamp(2.4rem, 6vw, 4rem);
@@ -118,16 +128,16 @@
     }
     .btn-primary {
       background: var(--accent-grad);
-      color: #0b0f19;
-      box-shadow: 0 6px 20px rgba(56,189,248,0.25);
+      color: #f9f6ee;
+      box-shadow: 0 6px 20px rgba(95,109,91,0.35);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(56,189,248,0.35); color: #0b0f19; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(95,109,91,0.45); color: #f9f6ee; }
     .btn-ghost {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
+      border: 1px solid var(--accent);
+      color: var(--accent);
     }
-    .btn-ghost:hover { background: var(--card); color: var(--text); }
+    .btn-ghost:hover { background: var(--accent); color: #f9f6ee; }
 
     /* ---------- Tech Badges ---------- */
     .tech-badges {
@@ -159,6 +169,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 12px;
+      color: var(--olive-darker);
     }
     .section-header p {
       color: var(--text-muted);
@@ -184,13 +195,13 @@
     }
     .feature-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(56,189,248,0.4);
+      border-color: var(--olive-light);
       box-shadow: var(--shadow);
     }
     .feature-media {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #1a2338 0%, #111827 100%);
+      background: linear-gradient(135deg, #e3dac4 0%, #d8cfb8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -216,19 +227,21 @@
       top: 12px; left: 12px;
       width: 32px; height: 32px;
       border-radius: 50%;
-      background: var(--accent-grad);
-      color: #0b0f19;
+      background: var(--olive);
+      color: #f9f6ee;
       font-weight: 700;
       font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     .feature-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
     .feature-body h3 {
       font-size: 1.2rem;
       font-weight: 600;
       margin-bottom: 12px;
+      color: var(--olive-darker);
     }
     .feature-body ul {
       list-style: none;
@@ -249,8 +262,8 @@
       left: 0; top: 9px;
       width: 8px; height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      opacity: 0.7;
+      background: var(--olive);
+      opacity: 0.8;
     }
     .demo-link {
       display: inline-flex;
@@ -264,14 +277,42 @@
     }
     .demo-link:hover { gap: 10px; }
 
-    /* ---------- Demo Section ---------- */
+    /* ---------- Demo Video Section ---------- */
+    .video-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .video-section .video-text h2 { font-size: 2rem; margin-bottom: 16px; color: var(--olive-darker); }
+    .video-section .video-text p { color: var(--text-muted); margin-bottom: 16px; }
+    .video-section .video-text ol {
+      padding-left: 20px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .video-section .video-text ol li { margin-bottom: 6px; }
+    .video-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #2e352c;
+      box-shadow: var(--shadow);
+    }
+    .video-wrap video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- Demo Screenshot Section ---------- */
     .demo-section {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 48px;
       align-items: center;
     }
-    .demo-section .demo-text h2 { font-size: 2rem; margin-bottom: 16px; }
+    .demo-section .demo-text h2 { font-size: 2rem; margin-bottom: 16px; color: var(--olive-darker); }
     .demo-section .demo-text p { color: var(--text-muted); margin-bottom: 16px; }
     .demo-section .demo-text ol {
       padding-left: 20px;
@@ -289,6 +330,7 @@
       justify-content: center;
       overflow: hidden;
       position: relative;
+      box-shadow: var(--shadow);
     }
     .demo-preview img { width: 100%; height: 100%; object-fit: cover; }
     .demo-preview .placeholder {
@@ -300,32 +342,73 @@
       font-size: 0.9rem;
     }
 
+    /* ---------- Gallery ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--olive-light);
+    }
+    .gallery-item .g-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e3dac4;
+    }
+    .gallery-item .g-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+    .gallery-item:hover .g-img img { transform: scale(1.05); }
+    .gallery-item .g-caption {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--olive-darker);
+      text-align: center;
+    }
+
     /* ---------- Tech Table ---------- */
     .table-wrap {
       overflow-x: auto;
       border-radius: var(--radius);
       border: 1px solid var(--border);
+      background: var(--card);
     }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.92rem;
     }
-    thead { background: var(--card); }
+    thead { background: #e3dac4; }
     th, td {
       padding: 14px 20px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    th { font-weight: 600; color: var(--text); }
+    th { font-weight: 600; color: var(--olive-darker); }
     td { color: var(--text-muted); }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: rgba(56,189,248,0.04); }
+    tbody tr:hover { background: rgba(95,109,91,0.06); }
     td code, .code-inline {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
-      background: rgba(56,189,248,0.1);
-      color: var(--accent);
+      background: rgba(95,109,91,0.12);
+      color: var(--olive-dark);
       padding: 2px 8px;
       border-radius: 6px;
     }
@@ -348,6 +431,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      color: var(--olive-darker);
     }
     .info-card ul { list-style: none; padding: 0; }
     .info-card ul li {
@@ -361,41 +445,38 @@
       content: '▸';
       position: absolute;
       left: 0;
-      color: var(--accent);
+      color: var(--olive);
       font-size: 0.8rem;
       top: 2px;
     }
-    .info-card.warning { border-color: rgba(251,191,36,0.3); }
-    .info-card.warning h3 { color: #fbbf24; }
+    .info-card.warning { border-color: #d99a2b; background: #fdf6e3; }
+    .info-card.warning h3 { color: #b07a1e; }
 
     /* ---------- Footer ---------- */
     footer {
       padding: 48px 0 40px;
       text-align: center;
       border-top: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--olive-darker);
     }
     footer .footer-brand {
       font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 8px;
-      background: var(--accent-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #EAE2CF;
     }
-    footer p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 6px; }
+    footer p { color: #c9c2b0; font-size: 0.9rem; margin-bottom: 6px; }
     footer .built {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: #a8a290;
       margin-top: 20px;
       font-family: 'JetBrains Mono', monospace;
-      opacity: 0.7;
+      opacity: 0.8;
     }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 768px) {
-      .demo-section { grid-template-columns: 1fr; gap: 32px; }
+      .video-section, .demo-section { grid-template-columns: 1fr; gap: 32px; }
       section { padding: 56px 0; }
       .hero { padding: 72px 0 56px; }
     }
@@ -417,7 +498,7 @@
       </p>
       <div class="hero-actions">
         <a href="#features" class="btn btn-primary">Explore Features ↓</a>
-        <a href="YOUR_DEMO_URL" class="btn btn-ghost" target="_blank" rel="noopener">▶ View Live Demo</a>
+        <a href="#demo-video" class="btn btn-ghost">▶ Watch Demo</a>
       </div>
 
       <!-- Tech Badges -->
@@ -450,17 +531,107 @@
       </div>
 
       <div class="features-grid">
-<!-- Feature 1: Document-Based Question Answering -->
-<img src="https://drive.google.com/uc?export=view&id=149La8EWGm6RdZHEeOpwi9E6F787yMY1R" alt="Document-Based Question Answering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
 
-<!-- Feature 2: Document Management (داشبورد پایش هوشمند) -->
-<img src="https://drive.google.com/uc?export=view&id=1eeVgkmfT0ZoVBWnQotxReQs3CDS1bkQS" alt="Document Management Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <!-- Feature 1: Q&A -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="assests/featurs/ans_from_doc.jpg" alt="Document-Based Question Answering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>ans_from_doc.jpg</span>
+            </div>
+            <span class="badge-num">1</span>
+          </div>
+          <div class="feature-body">
+            <h3>Document-Based Question Answering</h3>
+            <ul>
+              <li>Ask natural-language questions about available documents.</li>
+              <li>Retrieve relevant information from document collections.</li>
+              <li>Generate answers based on retrieved document content.</li>
+              <li>Display source references in supported workflows.</li>
+            </ul>
+            <a href="#demo-video" class="demo-link">Watch demo →</a>
+          </div>
+        </article>
 
-<!-- Feature 3: User Access & Usage Management -->
-<img src="https://drive.google.com/uc?export=view&id=1kXQvNeJS9PHADIAeraf7ZHJQY29dmxS7" alt="User Access and Role Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <!-- Feature 2: Document Management / Dashboard -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="assests/featurs/dashboard.jpg" alt="Document Management Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>dashboard.jpg</span>
+            </div>
+            <span class="badge-num">2</span>
+          </div>
+          <div class="feature-body">
+            <h3>Document Management &amp; Smart Monitoring</h3>
+            <ul>
+              <li>Upload documents.</li>
+              <li>Browse and manage stored files.</li>
+              <li>Replace and delete documents in supported workflows.</li>
+              <li>Use a centralized document library.</li>
+            </ul>
+            <a href="#gallery" class="demo-link">View screenshots →</a>
+          </div>
+        </article>
 
+        <!-- Feature 3: User Access Management -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="assests/featurs/access_controll.jpg" alt="User Access and Role Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="placeholder" style="display:none;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>access_controll.jpg</span>
+            </div>
+            <span class="badge-num">3</span>
+          </div>
+          <div class="feature-body">
+            <h3>User Access &amp; Usage Management</h3>
+            <ul>
+              <li>Manage user access through the application.</li>
+              <li>Assign roles and permissions per user.</li>
+              <li>Monitor message quotas.</li>
+              <li>Monitor file quotas through the dashboard.</li>
+            </ul>
+            <a href="#gallery" class="demo-link">View screenshots →</a>
+          </div>
+        </article>
 
-  <!-- ===== DEMO ===== -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO VIDEO ===== -->
+  <section id="demo-video">
+    <div class="container">
+      <div class="section-header">
+        <h2>Demo Video</h2>
+        <p>Watch the RAG chat in action: streaming answers, source chunks, and the usage dashboard for file and message quotas.</p>
+      </div>
+      <div class="video-section">
+        <div class="video-text">
+          <h2>Chat with your documents</h2>
+          <p>In this short demo you can see:</p>
+          <ol>
+            <li>Streaming the answer from the RAG pipeline.</li>
+            <li>Displaying the retrieved chunks and citations.</li>
+            <li>The dashboard showing file and message consumption quotas.</li>
+          </ol>
+          <p>The video is recorded from the actual product UI using the current demo workflows.</p>
+          <a href="#demo" class="btn btn-primary" style="margin-top:12px;">Explore Demo Workflows ↓</a>
+        </div>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="assests/featurs/chatpage.jpg">
+            <source src="assests/featurs/chat_stream.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO SCREENSHOT ===== -->
   <section id="demo">
     <div class="container">
       <div class="demo-section">
@@ -476,16 +647,68 @@
             <li>Monitoring message and file quotas.</li>
           </ol>
           <p>A working demo should be used to evaluate the current application behavior.</p>
-          <a href="YOUR_DEMO_URL" class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:12px;">▶ Open Demo</a>
+          <a href="YOUR_DEMO_URL" class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:12px;">▶ Open Live Demo</a>
         </div>
         <div class="demo-preview">
-          <!-- Replace src with your demo screenshot URL -->
-          <img src="YOUR_DEMO_IMAGE_URL" alt="Dana Demo Preview" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <img src="assests/featurs/chatpage.jpg" alt="Dana Demo Preview - Chat Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="placeholder" style="display:none;">
             <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span>Add demo screenshot URL</span>
+            <span>chatpage.jpg</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2>Screenshots</h2>
+        <p>A visual tour of Dana's key screens and workflows.</p>
+      </div>
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/landing_page.jpg" alt="Landing Page" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>landing_page.jpg</div>'" /></div>
+          <div class="g-caption">Landing Page</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/login.jpg" alt="Login" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>login.jpg</div>'" /></div>
+          <div class="g-caption">Login</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/dashboard.jpg" alt="Smart Monitoring Dashboard" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>dashboard.jpg</div>'" /></div>
+          <div class="g-caption">Smart Monitoring Dashboard</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/chatpage.jpg" alt="Chat Page" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>chatpage.jpg</div>'" /></div>
+          <div class="g-caption">Chat Page</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/ans_from_doc.jpg" alt="Answer from Document" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>ans_from_doc.jpg</div>'" /></div>
+          <div class="g-caption">Answer from Document</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/abstain_chatpage.jpg" alt="Abstain / Insufficient Evidence" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>abstain_chatpage.jpg</div>'" /></div>
+          <div class="g-caption">Abstain — Insufficient Evidence</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/access_controll.jpg" alt="Access Control" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>access_controll.jpg</div>'" /></div>
+          <div class="g-caption">Access Control — User Roles</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="g-img"><img src="assests/featurs/acess_control_doc.jpg" alt="Document Access Control" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>acess_control_doc.jpg</div>'" /></div>
+          <div class="g-caption">Document-Level Access Control</div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -629,7 +852,7 @@
     <div class="container">
       <div class="footer-brand">Dana</div>
       <p>An early-stage organizational document assistant.</p>
-      <p style="font-size:0.8rem; opacity:0.6; max-width:600px; margin:12px auto 0;">
+      <p style="font-size:0.8rem; opacity:0.7; max-width:600px; margin:12px auto 0; color:#c9c2b0;">
         No license has been specified yet. Do not assume that this repository is open source or that its code may be reused without permission.
       </p>
       <div class="built">Built with FastAPI · React · LangGraph · ChromaDB · BM25 · BAAI/bge-m3</div>
