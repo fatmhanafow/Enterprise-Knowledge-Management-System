@@ -335,6 +335,11 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
   .feature,.feature:nth-child(even){grid-template-columns:1fr}
   .feature:nth-child(even) .feature-art{order:0}
 }
+.cta-actions{align-items:flex-start}
+.contact summary{list-style:none;justify-content:center}
+.contact summary::-webkit-details-marker{display:none}
+.contact-list{margin-top:12px;background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-lg);padding:12px 18px;font-size:15px;overflow-wrap:anywhere}
+.contact-list a{font-weight:700;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -386,7 +391,7 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
         <img src="assests/featurs/abstain_chatpage.jpg" alt="Dana — پاسخ‌دهی با شواهد ناکافی (Abstain)" />
       </div>
     </div>
-    <div class="stage-caption">اسکرین‌شات واقعی محصول · حالت Abstain</div>
+    <div class="stage-caption"> · حالت  اجتناب از پاسخ</div>
   </div>
 
  </div>
@@ -485,6 +490,41 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
         </ul>
       </div>
     </article>
+
+    <article class="feature">
+      <div class="feature-art">
+        <a href="assests/featurs/access_controll.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/access_controll.jpg" alt="مدیریت نقش‌ها و دسترسی افراد" onerror="this.style.display='none';" /></a>
+        <span class="badge-num">۵</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۵</div>
+        <h3>مدیریت نقش‌ها و دسترسی افراد</h3>
+        <p>تعیین نقش هر کاربر و کنترل سطح دسترسی هر نقش.</p>
+        <ul>
+          <li>تعریف بخش‌ها و نقش‌های سازمان</li>
+          <li>تخصیص نقش به هر کاربر</li>
+          <li>تعیین دسترسی هر نقش به پوشه‌های اسناد</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-art">
+        <a href="assests/featurs/acess_control_doc.jpg" target="_blank" rel="noopener" title="مشاهده در اندازه اصلی"><img src="assests/featurs/acess_control_doc.jpg" alt="کنترل دسترسی به اسناد" onerror="this.style.display='none';" /></a>
+        <span class="badge-num">۶</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۶</div>
+        <h3>کنترل دسترسی به اسناد</h3>
+        <p>مشخص کردن نقش‌ها و تیم‌هایی که به هر سند دسترسی دارند.</p>
+        <ul>
+          <li>تعیین دسترسی جداگانه برای هر سند</li>
+          <li>انتخاب نقش‌ها و تیم‌های مجاز</li>
+          <li>ذخیره و ویرایش دسترسی‌ها از کتابخانه اسناد</li>
+        </ul>
+      </div>
+    </article>
+
 
   </div>
  </div>
@@ -591,7 +631,13 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
     <h2>آماده بررسی یک جریان کاری مشخص هستید؟</h2>
     <p>اگر در سازمان شما دسترسی به سوابق، مستندات و اطلاعات پراکنده دشوار است، می‌توانیم یک جریان کاری مشخص را بررسی کنیم و امکان استفاده از Dana را در همان زمینه ارزیابی کنیم. برای گفت‌وگو، بررسی محصول و ارزیابی امکان اجرای یک پایلوت محدود با ما در ارتباط باشید.</p>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="#">اطلاعات تماس ↗</a>
+      <details class="contact">
+        <summary class="btn btn-primary">اطلاعات تماس ↗</summary>
+        <div class="contact-list">
+          <div>ایمیل: <a href="mailto:fatemehasakereh58@gmail.com" dir="ltr">fatemehasakereh58@gmail.com</a></div>
+          <div>شماره تماس: <a href="tel:+989034112321" dir="ltr">+98 903 411 2321</a></div>
+        </div>
+      </details>
       <a class="btn btn-outline" href="#" style="border-color:var(--c-3);color:var(--c-3)">وب‌سایت / دموی محصول ↗</a>
     </div>
   </div>
