@@ -199,8 +199,47 @@ h3{font:600 19px/1.7 "Vazirmatn","Inter",sans-serif;margin:0 0 8px;color:var(--c
 .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .feature{background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-xl);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;display:flex;flex-direction:column}
 .feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft);border-color:var(--c-9)}
-.feature-art{height:190px;background:var(--grad-primary);padding:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.feature-art .badge-num{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-5);color:var(--c-4);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:var(--shadow-tiny)}
+.feature-art{
+  height:190px;
+  background:var(--grad-primary);
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.feature-art img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:1;
+}
+.feature-art:after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border:1px solid rgba(249,246,238,.18);
+  border-radius:50%;
+  right:-50px;top:-80px;
+  box-shadow:0 0 0 30px rgba(249,246,238,.04),0 0 0 60px rgba(249,246,238,.03);
+  z-index:2;
+  pointer-events:none;
+}
+.feature-art .badge-num{
+  position:absolute;
+  top:12px;right:12px;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--c-5);
+  color:var(--c-4);
+  font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  z-index:3;
+  box-shadow:var(--shadow-tiny);
+}
 .feature-body{padding:22px;flex:1;display:flex;flex-direction:column}
 .feature-number{font:700 13px "Vazirmatn",sans-serif;color:var(--c-9);letter-spacing:.12em;text-transform:uppercase}
 .feature p{font-size:14px;color:var(--c-1);flex:1}
@@ -366,73 +405,72 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
     <p>قابلیت‌های جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد، بارگذاری و مدیریت سطوح دسترسی و اطلاعات در نسخه فعلی پیاده‌سازی شده‌اند.</p>
   </div>
   <div class="feature-grid">
-<!-- ---------------------------- -->
-  <article class="feature">
-  <div class="feature-art">
-    <img src="assests/featurs/chatpage.jpg" alt="جست‌وجو و پرسش‌وپاسخ با اسناد" onerror="this.style.display='none';" />
-    <span class="badge-num">۱</span>
-  </div>
-  <div class="feature-body">
-    <div class="feature-number">قابلیت ۰۱</div>
-    <h3>جست‌وجو و پرسش‌وپاسخ با اسناد</h3>
-    <p>پرسش درباره محتوای اسناد به زبان طبیعی و دریافت پاسخ مستند.</p>
-    <ul>
-      <li>جست‌وجوی ترکیبی در محتوای اسناد با روش‌های معنایی و واژگانی</li>
-      <li>پرسش درباره محتوای اسناد به زبان طبیعی</li>
-      <li>ارائه پاسخ مبتنی بر محتوای بازیابی‌شده، همراه با ارجاع به منابع</li>
-    </ul>
-  </div>
-</article>
 
-<article class="feature">
-  <div class="feature-art">
-    <img src="assests/featurs/Document_Management.jpg" alt="استخراج ساختاریافته اطلاعات" onerror="this.style.display='none';" />
-    <span class="badge-num">۲</span>
-  </div>
-  <div class="feature-body">
-    <div class="feature-number">قابلیت ۰۲</div>
-    <h3>استخراج ساختاریافته اطلاعات از اسناد</h3>
-    <p>تبدیل اطلاعات کلیدی اسناد به ساختارهای قابل بررسی.</p>
-    <ul>
-      <li>شناسایی اطلاعات کلیدی مانند پروژه‌ها، تیم‌ها، مسائل، تصمیم‌ها، اقدامات و شاخص‌ها</li>
-      <li>ثبت شواهد متنی و محل استخراج اطلاعات در سند</li>
-    </ul>
-  </div>
-</article>
+    <article class="feature">
+      <div class="feature-art">
+        <img src="assests/featurs/chatpage.jpg" alt="جست‌وجو و پرسش‌وپاسخ با اسناد" onerror="this.style.display='none';" />
+        <span class="badge-num">۱</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۱</div>
+        <h3>جست‌وجو و پرسش‌وپاسخ با اسناد</h3>
+        <p>پرسش درباره محتوای اسناد به زبان طبیعی و دریافت پاسخ مستند.</p>
+        <ul>
+          <li>جست‌وجوی ترکیبی در محتوای اسناد با روش‌های معنایی و واژگانی</li>
+          <li>پرسش درباره محتوای اسناد به زبان طبیعی</li>
+          <li>ارائه پاسخ مبتنی بر محتوای بازیابی‌شده، همراه با ارجاع به منابع</li>
+        </ul>
+      </div>
+    </article>
 
-<article class="feature">
-  <div class="feature-art">
-    <img src="assests/featurs/dashboard.jpg" alt="سازمان‌دهی و مرور دانش مستند" onerror="this.style.display='none';" />
-    <span class="badge-num">۳</span>
-  </div>
-  <div class="feature-body">
-    <div class="feature-number">قابلیت ۰۳</div>
-    <h3>سازمان‌دهی و مرور دانش مستند</h3>
-    <p>مدیریت کتابخانه اسناد و مشاهده اطلاعات استخراج‌شده در کتابخانه.</p>
-    <ul>
-      <li>مدیریت کتابخانه اسناد</li>
-      <li>مشاهده اطلاعات استخراج‌شده از اسناد متنی</li>
-    </ul>
-  </div>
-</article>
+    <article class="feature">
+      <div class="feature-art">
+        <img src="assests/featurs/Document_Management.jpg" alt="استخراج ساختاریافته اطلاعات" onerror="this.style.display='none';" />
+        <span class="badge-num">۲</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۲</div>
+        <h3>استخراج ساختاریافته اطلاعات از اسناد</h3>
+        <p>تبدیل اطلاعات کلیدی اسناد به ساختارهای قابل بررسی.</p>
+        <ul>
+          <li>شناسایی اطلاعات کلیدی مانند پروژه‌ها، تیم‌ها، مسائل، تصمیم‌ها، اقدامات و شاخص‌ها</li>
+          <li>ثبت شواهد متنی و محل استخراج اطلاعات در سند</li>
+        </ul>
+      </div>
+    </article>
 
-<article class="feature">
-  <div class="feature-art">
-    <img src="assests/featurs/ans_from_doc.jpg" alt="پاسخ‌های قابل بررسی" onerror="this.style.display='none';" />
-    <span class="badge-num">۴</span>
-  </div>
-  <div class="feature-body">
-    <div class="feature-number">قابلیت ۰۴</div>
-    <h3>پاسخ‌های قابل بررسی</h3>
-    <p>امکان بررسی پاسخ‌ها از طریق ارجاع به منابع و شواهد متنی.</p>
-    <ul>
-      <li>نمایش ارجاع به منابع در جریان‌های کاری پشتیبانی‌شده</li>
-      <li>ثبت شواهد متنی و محل استخراج</li>
-      <li>شفافیت در مسیر رسیدن به پاسخ</li>
-    </ul>
-  </div>
-</article>
-    <!-- ------------------------------------------------------------------------------------ -->
+    <article class="feature">
+      <div class="feature-art">
+        <img src="assests/featurs/dashboard.jpg" alt="سازمان‌دهی و مرور دانش مستند" onerror="this.style.display='none';" />
+        <span class="badge-num">۳</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۳</div>
+        <h3>سازمان‌دهی و مرور دانش مستند</h3>
+        <p>مدیریت کتابخانه اسناد و مشاهده اطلاعات استخراج‌شده در کتابخانه.</p>
+        <ul>
+          <li>مدیریت کتابخانه اسناد</li>
+          <li>مشاهده اطلاعات استخراج‌شده از اسناد متنی</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-art">
+        <img src="assests/featurs/ans_from_doc.jpg" alt="پاسخ‌های قابل بررسی" onerror="this.style.display='none';" />
+        <span class="badge-num">۴</span>
+      </div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۴</div>
+        <h3>پاسخ‌های قابل بررسی</h3>
+        <p>امکان بررسی پاسخ‌ها از طریق ارجاع به منابع و شواهد متنی.</p>
+        <ul>
+          <li>نمایش ارجاع به منابع در جریان‌های کاری پشتیبانی‌شده</li>
+          <li>ثبت شواهد متنی و محل استخراج</li>
+          <li>شفافیت در مسیر رسیدن به پاسخ</li>
+        </ul>
+      </div>
+    </article>
 
   </div>
  </div>
@@ -459,10 +497,6 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
       <div class="value-icon">۳</div>
       <div><h3>امکان بررسی پاسخ‌ها</h3><p>ارجاع به منابع و شواهد متنی برای اعتماد بیشتر.</p></div>
     </div>
-    <!-- <div class="value-card">
-      <div class="value-icon">۴</div>
-      <div><h3>تبدیل اطلاعات پراکنده به داده ساختاریافته</h3><p>موجودیت‌ها، ارتباطات و شواهد قابل مرور در گراف دانش.</p></div>
-    </div> -->
   </div>
  </div>
 </section>
@@ -473,7 +507,6 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
   <div class="section-head">
     <div class="kicker">دموی محصول</div>
     <h2>جریان‌های کاری فعلی را در عمل ببینید.</h2>
-    <!-- <p>دموی کاری باید برای ارزیابی رفتار واقعی برنامه استفاده شود—نه یک وعده مفهومی.</p> -->
   </div>
   <div class="demo-grid">
     <div class="demo-copy">
@@ -505,7 +538,6 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
   <div class="section-head">
     <div class="kicker">Dana در چه مرحله‌ای است؟</div>
     <h2>توسعه و ارزیابی قابلیت‌های اولیه.</h2>
-    <!-- <p>قابلیت‌های جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد، استخراج ساختاریافته اطلاعات و نمایش گراف دانش در نسخه فعلی پیاده‌سازی شده‌اند.</p> -->
   </div>
   <div class="status-grid">
     <div class="status-card">
@@ -513,8 +545,6 @@ footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
       <h3>قابلیت‌های موجود</h3>
       <ul>
         <li>جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد</li>
-        <!-- <li>استخراج ساختاریافته اطلاعات از اسناد</li> -->
-        <!-- <li>نمایش گراف دانش</li> -->
         <li>مدیریت کتابخانه اسناد</li>
         <li>ارجاع به منابع در جریان‌های کاری پشتیبانی‌شده</li>
         <li>مدیریت دسترسی کاربران و پایش سهمیه‌ها</li>
