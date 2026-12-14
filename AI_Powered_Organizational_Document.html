@@ -1,863 +1,559 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dana — AI-Powered Organizational Document Assistant</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    /* ---------- Reset & Base ---------- */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      /* Product palette */
-      --olive: #5F6D5B;
-      --olive-dark: #4a5647;
-      --olive-darker: #3a4438;
-      --olive-light: #7d8c78;
-      --cream: #EAE2CF;
-      --cream-light: #f4efe2;
-      --cream-card: #f9f6ee;
-      --cream-border: #d8cfb8;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A4438">
+<title>Dana — دستیار هوشمند دانش سازمانی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-1:#5F665C;
+  --c-2:#F9F6EE;
+  --c-3:#5F6D5B;
+  --c-4:#3A4438;
+  --c-5:#EAE2CF;
+  --c-6:#2E352C;
+  --c-7:#C9C2B0;
+  --c-8:#4A5647;
+  --c-9:#7D8C78;
+  --c-10:#F4EFE2;
+  --c-11:#D8CFB8;
+  --c-12:#E3DAC4;
+  --gold:#D99A2B;
+  --warn-bg:#FDF6E3;
 
-      --bg: var(--cream);
-      --bg-alt: #e3dac4;
-      --card: var(--cream-card);
-      --border: var(--cream-border);
-      --text: #2e352c;
-      --text-muted: #5f665c;
-      --accent: var(--olive);
-      --accent-2: var(--olive-dark);
-      --accent-grad: linear-gradient(135deg, #5F6D5B 0%, #7d8c78 100%);
-      --radius: 16px;
-      --shadow: 0 8px 30px rgba(60, 70, 58, 0.15);
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: var(--accent-2); }
+  --grad-primary:linear-gradient(90deg,#5F6D5B,#7D8C78);
+  --grad-warm:linear-gradient(90deg,#E3DAC4,#D8CFB8);
+  --grad-cream:linear-gradient(90deg,#F4EFE2,#EAE2CF);
 
-    /* ---------- Layout ---------- */
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    section { padding: 72px 0; }
-    section:nth-child(even) { background: var(--bg-alt); }
+  --shadow-btn:rgba(95,109,91,0.35) 0px 6px 20px 0px;
+  --shadow-btn-hover:rgba(95,109,91,0.45) 0px 10px 28px;
+  --shadow-soft:rgba(60,70,58,0.15) 0px 8px 30px 0px;
+  --shadow-tiny:rgba(0,0,0,0.2) 0px 2px 8px 0px;
+  --shadow-gold:rgb(217,154,43) 0px 0px 10px 0px;
 
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      padding: 100px 0 80px;
-      text-align: center;
-      overflow: hidden;
-      background: linear-gradient(180deg, #f4efe2 0%, #EAE2CF 100%);
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px; left: 50%;
-      transform: translateX(-50%);
-      width: 800px; height: 800px;
-      background: radial-gradient(circle, rgba(95,109,91,0.18) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      background: rgba(249,246,238,0.8);
-      backdrop-filter: blur(8px);
-    }
-    .hero-badge .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #d99a2b;
-      box-shadow: 0 0 10px #d99a2b;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      background: var(--accent-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero .subtitle {
-      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-      color: var(--text-muted);
-      max-width: 640px;
-      margin: 0 auto 24px;
-      font-weight: 400;
-    }
-    .hero .quote {
-      font-style: italic;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto 36px;
-      font-size: 0.98rem;
-      border-left: 3px solid var(--accent);
-      padding-left: 16px;
-      text-align: left;
-    }
-    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 26px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform .2s, box-shadow .2s, background .2s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent-grad);
-      color: #f9f6ee;
-      box-shadow: 0 6px 20px rgba(95,109,91,0.35);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(95,109,91,0.45); color: #f9f6ee; }
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-    }
-    .btn-ghost:hover { background: var(--accent); color: #f9f6ee; }
+  --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-2xl:16px; --r-pill:50px;
+  --s-1:6px; --s-2:8px; --s-3:12px; --s-4:14px; --s-5:20px; --s-6:22px; --s-7:24px; --s-8:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--c-2);
+  color:var(--c-6);
+  font-family:"Vazirmatn","Inter",system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--c-3);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--c-8)}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
 
-    /* ---------- Tech Badges ---------- */
-    .tech-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 36px;
-    }
-    .tech-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      transition: border-color .2s, color .2s;
-    }
-    .tech-badge:hover { border-color: var(--accent); color: var(--text); }
+h1,h2,h3,p{margin-top:0}
+h1{font:800 64px/1.1 "Vazirmatn","Inter",sans-serif;letter-spacing:-1.92px;margin:0 0 20px}
+h2{font:700 38px/1.5 "Vazirmatn","Inter",sans-serif;letter-spacing:-0.768px;margin:0 0 12px;color:var(--c-4)}
+h3{font:600 19px/1.7 "Vazirmatn","Inter",sans-serif;margin:0 0 8px;color:var(--c-4)}
 
-    /* ---------- Section Headers ---------- */
-    .section-header { text-align: center; margin-bottom: 48px; }
-    .section-header h2 {
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      color: var(--olive-darker);
-    }
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
+/* ---------- NAV ---------- */
+.nav{
+  height:78px;display:flex;align-items:center;justify-content:space-between;
+  position:absolute;z-index:5;top:0;left:0;right:0;
+  color:var(--c-2);border-bottom:1px solid rgba(249,246,238,.15);
+}
+.brand{display:flex;align-items:center;gap:11px;font:800 23px "Vazirmatn",sans-serif}
+.brandmark{width:34px;height:34px;border-radius:var(--r-lg);background:var(--c-2);color:var(--c-4);display:grid;place-items:center;font-weight:800}
+.navlinks{display:flex;gap:30px;color:var(--c-7);font-size:13px;font-weight:500}
+.navlinks a:hover{color:var(--c-2)}
+.nav-cta{border:1px solid var(--c-9);padding:9px 16px;border-radius:var(--r-md);font-size:13px;color:var(--c-2);font-weight:500}
+.nav-cta:hover{background:var(--c-2);color:var(--c-4)}
 
-    /* ---------- Feature Cards ---------- */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-    }
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform .3s, border-color .3s, box-shadow .3s;
-      display: flex;
-      flex-direction: column;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--olive-light);
-      box-shadow: var(--shadow);
-    }
-    .feature-media {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #e3dac4 0%, #d8cfb8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .feature-media img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .feature-media .placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-    .feature-media .placeholder svg { opacity: 0.4; }
-    .feature-media .badge-num {
-      position: absolute;
-      top: 12px; left: 12px;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: var(--olive);
-      color: #f9f6ee;
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
-    .feature-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-    .feature-body h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--olive-darker);
-    }
-    .feature-body ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 20px;
-      flex: 1;
-    }
-    .feature-body ul li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-    .feature-body ul li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 9px;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--olive);
-      opacity: 0.8;
-    }
-    .demo-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: auto;
-      padding-top: 4px;
-    }
-    .demo-link:hover { gap: 10px; }
+/* ---------- HERO ---------- */
+.hero{
+  background:radial-gradient(ellipse at 76% 45%,#5F6D5B 0%,transparent 45%),
+             linear-gradient(125deg,#3A4438,#4A5647 70%,#5F6D5B);
+  color:var(--c-2);padding:150px 0 95px;overflow:hidden;position:relative;
+}
+.hero:before{
+  content:"";position:absolute;width:650px;height:650px;
+  border:1px solid rgba(234,226,207,.15);border-radius:50%;
+  right:-180px;top:40px;
+  box-shadow:0 0 0 70px rgba(234,226,207,.03),0 0 0 140px rgba(234,226,207,.02);
+}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:52px;align-items:center;position:relative;z-index:1;text-align:center}
+.hero h1{color:var(--c-2)}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--c-5)}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--c-5)}
+.hero-copy{font-size:18px;line-height:1.8;color:var(--c-7);max-width:640px;margin:0 auto 24px}
+.hero-copy strong{color:var(--c-2);font-weight:600}
+.hero-actions{display:flex;gap:14px;justify-content:center;margin:28px 0;flex-wrap:wrap}
 
-    /* ---------- Demo Video Section ---------- */
-    .video-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .video-section .video-text h2 { font-size: 2rem; margin-bottom: 16px; color: var(--olive-darker); }
-    .video-section .video-text p { color: var(--text-muted); margin-bottom: 16px; }
-    .video-section .video-text ol {
-      padding-left: 20px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-    .video-section .video-text ol li { margin-bottom: 6px; }
-    .video-wrap {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #2e352c;
-      box-shadow: var(--shadow);
-    }
-    .video-wrap video {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 15px/1 "Vazirmatn",sans-serif;
+  padding:12px 26px;border-radius:var(--r-lg);border:none;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease;
+  text-decoration:none;
+}
+.btn-primary{background:var(--grad-primary);color:var(--c-2);box-shadow:var(--shadow-btn);min-height:51px}
+.btn-primary:hover{color:var(--c-2);box-shadow:var(--shadow-btn-hover);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--c-9);color:var(--c-2)}
+.btn-outline:hover{background:rgba(249,246,238,.12);color:var(--c-2)}
 
-    /* ---------- Demo Screenshot Section ---------- */
-    .demo-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .demo-section .demo-text h2 { font-size: 2rem; margin-bottom: 16px; color: var(--olive-darker); }
-    .demo-section .demo-text p { color: var(--text-muted); margin-bottom: 16px; }
-    .demo-section .demo-text ol {
-      padding-left: 20px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-    .demo-section .demo-text ol li { margin-bottom: 6px; }
-    .demo-preview {
-      aspect-ratio: 16 / 10;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      box-shadow: var(--shadow);
-    }
-    .demo-preview img { width: 100%; height: 100%; object-fit: cover; }
-    .demo-preview .placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+/* ---------- HERO STATS ---------- */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin:28px auto 0;max-width:920px;
+}
+.hero-stat{
+  background:rgba(249,246,238,.08);
+  border:1px solid rgba(234,226,207,.22);
+  border-radius:var(--r-xl);
+  padding:20px 14px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+}
+.hero-stat b{
+  display:block;
+  font:800 28px/1.2 "Vazirmatn",sans-serif;
+  color:var(--c-2);
+  margin-bottom:6px;
+}
+.hero-stat span{
+  font-size:13px;color:var(--c-7);font-weight:500;
+}
 
-    /* ---------- Gallery ---------- */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .gallery-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform .3s, box-shadow .3s, border-color .3s;
-      cursor: pointer;
-    }
-    .gallery-item:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: var(--olive-light);
-    }
-    .gallery-item .g-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #e3dac4;
-    }
-    .gallery-item .g-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .4s;
-    }
-    .gallery-item:hover .g-img img { transform: scale(1.05); }
-    .gallery-item .g-caption {
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--olive-darker);
-      text-align: center;
-    }
+/* ---------- PRODUCT PREVIEW ---------- */
+.product-stage{position:relative;perspective:1200px;margin-top:48px}
+.glow{position:absolute;inset:8% 3%;background:rgba(234,226,207,.15);filter:blur(55px);border-radius:50%}
+.product-window{position:relative;background:var(--c-2);border:1px solid rgba(249,246,238,.35);border-radius:var(--r-2xl);overflow:hidden;box-shadow:0 35px 100px rgba(0,0,0,.5);transform:rotateY(-5deg) rotateX(2deg);color:var(--c-6)}
+.window-top{height:43px;background:var(--c-10);border-bottom:1px solid var(--c-11);display:flex;align-items:center;padding:0 14px;gap:6px}
+.traffic{width:7px;height:7px;border-radius:50%;background:var(--c-7)}
+.window-label{margin-left:9px;font-size:13px;color:var(--c-1);font-family:"JetBrains Mono",monospace}
+.product-shot{
+  background:var(--c-2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.product-shot img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+.app-layout{display:grid;grid-template-columns:145px 1fr;min-height:365px}
+.app-side{background:var(--c-10);border-right:1px solid var(--c-11);padding:17px 11px}
+.app-logo{font:800 15px "Vazirmatn",sans-serif;margin:0 0 24px 8px;display:flex;gap:8px;align-items:center;color:var(--c-4)}
+.mini-mark{width:22px;height:22px;border-radius:var(--r-sm);background:var(--c-3);color:var(--c-2);display:grid;place-items:center;font-size:13px;font-weight:800}
+.side-label{font-size:13px;color:var(--c-1);text-transform:uppercase;letter-spacing:.12em;margin:14px 8px 6px}
+.side-item{font-size:13px;color:var(--c-1);padding:8px;border-radius:var(--r-sm);margin:2px 0}
+.side-item.active{background:var(--c-5);color:var(--c-4);font-weight:700}
+.app-main{padding:20px}
+.app-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.app-heading b{font:700 16px "Vazirmatn",sans-serif;color:var(--c-4)}
+.app-heading small{font-size:13px;color:var(--c-1)}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--c-5);display:grid;place-items:center;color:var(--c-8);font-size:13px;font-weight:700}
+.app-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-md);padding:8px}
+.stat small{display:block;color:var(--c-1);font-size:13px}
+.stat b{font:700 16px "Vazirmatn",sans-serif;color:var(--c-4)}
+.stat em{font-style:normal;font-size:13px;color:var(--c-9);margin-left:6px}
+.chat-card{background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-tiny)}
+.chat-top{display:flex;justify-content:space-between;font-size:13px;color:var(--c-1);margin-bottom:12px}
+.chat-top strong{color:var(--c-3)}
+.question{background:var(--c-5);border-radius:var(--r-md);padding:8px 12px;margin-right:28px;font-size:13px;color:var(--c-8);margin-bottom:12px}
+.answer{display:flex;gap:8px}
+.ai-icon{flex:0 0 22px;height:22px;border-radius:var(--r-sm);background:var(--c-3);color:var(--c-2);display:grid;place-items:center;font-size:13px}
+.answer-text{font-size:13px;line-height:1.7;color:var(--c-1)}
+.answer-text strong{color:var(--c-4)}
+.source-row{display:flex;gap:6px;margin:8px 30px 0 0;flex-wrap:wrap}
+.source-chip{font-size:13px;background:var(--c-10);border:1px solid var(--c-11);border-radius:var(--r-sm);padding:4px 6px;color:var(--c-1)}
+.input-bar{margin-top:12px;border:1px solid var(--c-11);border-radius:var(--r-sm);padding:8px;color:var(--c-1);font-size:13px;display:flex;justify-content:space-between}
+.send{background:var(--c-3);color:var(--c-2);padding:4px 8px;border-radius:var(--r-sm)}
+.stage-caption{position:absolute;left:-15px;bottom:-20px;background:var(--c-5);color:var(--c-4);padding:8px 14px;border-radius:var(--r-lg);font-size:13px;font-weight:700;box-shadow:var(--shadow-soft)}
 
-    /* ---------- Tech Table ---------- */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    thead { background: #e3dac4; }
-    th, td {
-      padding: 14px 20px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th { font-weight: 600; color: var(--olive-darker); }
-    td { color: var(--text-muted); }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: rgba(95,109,91,0.06); }
-    td code, .code-inline {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      background: rgba(95,109,91,0.12);
-      color: var(--olive-dark);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
+/* ---------- SECTIONS ---------- */
+.section{padding:72px 0}
+.section-head{max-width:720px;margin:0 auto 28px;text-align:center}
+.kicker{color:var(--c-3);text-transform:uppercase;font-size:13px;letter-spacing:.16em;font-weight:800}
+.section-head p{color:var(--c-1);font-size:15px}
 
-    /* ---------- Lists / Info Blocks ---------- */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-    .info-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--olive-darker);
-    }
-    .info-card ul { list-style: none; padding: 0; }
-    .info-card ul li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-    .info-card ul li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--olive);
-      font-size: 0.8rem;
-      top: 2px;
-    }
-    .info-card.warning { border-color: #d99a2b; background: #fdf6e3; }
-    .info-card.warning h3 { color: #b07a1e; }
+.intro{background:var(--c-2)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.intro p{color:var(--c-1);font-size:15px}
+.intro-quote{border-right:3px solid var(--c-9);padding:8px 20px 8px 0;color:var(--c-8);font-size:15px;font-style:italic}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.principle{background:var(--c-10);border:1px solid var(--c-11);border-radius:var(--r-xl);padding:20px}
+.principle .num{font:800 19px "Inter",sans-serif;color:var(--c-9)}
+.principle b{display:block;font-size:14px;margin:6px 0;color:var(--c-4)}
+.principle span{font-size:13px;color:var(--c-1)}
 
-    /* ---------- Footer ---------- */
-    footer {
-      padding: 48px 0 40px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      background: var(--olive-darker);
-    }
-    footer .footer-brand {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #EAE2CF;
-    }
-    footer p { color: #c9c2b0; font-size: 0.9rem; margin-bottom: 6px; }
-    footer .built {
-      font-size: 0.8rem;
-      color: #a8a290;
-      margin-top: 20px;
-      font-family: 'JetBrains Mono', monospace;
-      opacity: 0.8;
-    }
+/* ---------- FEATURES ---------- */
+.features{background:var(--c-12)}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.feature{background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-xl);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;display:flex;flex-direction:column}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft);border-color:var(--c-9)}
+.feature-art{height:190px;background:var(--grad-primary);padding:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.feature-art .badge-num{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--c-5);color:var(--c-4);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:var(--shadow-tiny)}
+.feature-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.feature-number{font:700 13px "Vazirmatn",sans-serif;color:var(--c-9);letter-spacing:.12em;text-transform:uppercase}
+.feature p{font-size:14px;color:var(--c-1);flex:1}
+.feature ul{padding-right:18px;padding-left:0;margin:12px 0 0;color:var(--c-8);font-size:14px}
+.feature li{margin:6px 0}
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 768px) {
-      .video-section, .demo-section { grid-template-columns: 1fr; gap: 32px; }
-      section { padding: 56px 0; }
-      .hero { padding: 72px 0 56px; }
-    }
-  </style>
+/* ---------- VALUE ---------- */
+.value{background:var(--c-2)}
+.value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.value-card{background:var(--c-10);border:1px solid var(--c-11);border-radius:var(--r-xl);padding:22px;display:flex;gap:14px;align-items:flex-start}
+.value-icon{flex:0 0 36px;height:36px;border-radius:var(--r-md);background:var(--grad-primary);color:var(--c-2);display:grid;place-items:center;font-weight:800;font-size:16px}
+.value-card h3{margin:0 0 4px}
+.value-card p{margin:0;font-size:14px;color:var(--c-1)}
+
+/* ---------- DEMO ---------- */
+.demo{background:var(--c-4);color:var(--c-2)}
+.demo .section-head h2{color:var(--c-2)}
+.demo .section-head p{color:var(--c-7)}
+.demo .kicker{color:var(--c-5)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.demo-copy h3{color:var(--c-5)}
+.demo-copy p,.demo-copy li{color:var(--c-7);font-size:15px}
+.demo-copy ol{padding-right:20px;padding-left:0}
+.demo-copy li{margin:8px 0}
+.demo-copy .btn-primary{background:var(--grad-primary);color:var(--c-2)}
+.video-wrap{border:1px solid var(--c-8);border-radius:var(--r-2xl);overflow:hidden;background:var(--c-6);box-shadow:0 25px 60px rgba(0,0,0,.4)}
+.video-wrap video{width:100%;height:auto;display:block}
+.video-caption{padding:12px 16px;color:var(--c-7);font-size:13px;background:var(--c-4);border-top:1px solid var(--c-8)}
+
+/* ---------- STATUS ---------- */
+.status-sec{background:var(--c-12)}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.status-card{background:var(--c-2);border:1px solid var(--c-11);border-radius:var(--r-xl);padding:22px}
+.status-card h3{color:var(--c-4)}
+.status-card ul{padding-right:18px;padding-left:0;color:var(--c-1);font-size:14px}
+.status-card li{margin:8px 0}
+.status-card.caution{background:var(--warn-bg);border-color:var(--gold)}
+.status-card.caution h3{color:#8a6d30}
+.status-pill{display:inline-block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:4px 8px;border-radius:var(--r-sm);background:var(--c-5);color:var(--c-4);margin-bottom:12px}
+.status-pill.warn{background:#f3e8cc;color:#8a6d30}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--c-2);text-align:center}
+.cta-box{
+  background:var(--grad-warm);
+  border:1px solid var(--c-11);
+  border-radius:var(--r-2xl);
+  padding:48px 32px;
+  box-shadow:var(--shadow-soft);
+}
+.cta-box h2{color:var(--c-4)}
+.cta-box p{color:var(--c-1);max-width:640px;margin:0 auto 24px;font-size:15px}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-actions .btn-primary{background:var(--grad-primary);color:var(--c-2)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--c-4);color:var(--c-2);padding:48px 0}
+.footer-row{display:flex;justify-content:space-between;gap:28px;align-items:center}
+.footer-row p{color:var(--c-7);font-size:14px;margin:6px 0}
+.footer-brand{font:800 19px "Vazirmatn",sans-serif;color:var(--c-2)}
+.disclaimer{font-size:13px;color:var(--c-7);max-width:500px;text-align:left}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+  h1{font-size:38px;letter-spacing:-1.14px}
+  h2{font-size:32px;letter-spacing:-0.64px}
+  .wrap{width:min(100% - 32px,1180px)}
+  .navlinks{display:none}
+  .hero{padding:120px 0 65px}
+  .hero-grid,.intro-grid,.demo-grid,.status-grid,.value-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .product-window{transform:none}
+  .app-layout{grid-template-columns:100px 1fr;min-height:320px}
+  .app-side{padding:12px 8px}
+  .app-main{padding:14px}
+  .stage-caption{left:0}
+  .section{padding:48px 0}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-row{display:block}
+  .disclaimer{text-align:right;margin-top:16px}
+}
+</style>
 </head>
 <body>
 
-  <!-- ===== HERO ===== -->
-  <header class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        Early-stage development &amp; evaluation
-      </div>
-      <h1>Dana</h1>
-      <p class="subtitle">AI-Powered Organizational Document Assistant</p>
-      <p class="quote">
-        Dana is an early-stage organizational knowledge assistant designed to make information stored in organizational documents easier to access and use. It provides a centralized environment for document management, document-based question answering, and user access and usage management.
-      </p>
-      <div class="hero-actions">
-        <a href="#features" class="btn btn-primary">Explore Features ↓</a>
-        <a href="#demo-video" class="btn btn-ghost">▶ Watch Demo</a>
-      </div>
+<!-- ===== NAV ===== -->
+<nav class="nav wrap">
+  <a class="brand" href="#"><span class="brandmark">D</span>Dana</a>
+  <div class="navlinks">
+    <a href="#problem">مسئله</a>
+    <a href="#features">قابلیت‌ها</a>
+    <a href="#value">ارزش</a>
+    <a href="#status">وضعیت محصول</a>
+  </div>
+  <a class="nav-cta" href="#cta">شروع گفت‌وگو ↗</a>
+</nav>
 
-      <!-- Tech Badges -->
-      <div class="tech-badges">
-        <span class="tech-badge">⚡ Backend · FastAPI</span>
-        <span class="tech-badge">⚛ Frontend · React 19</span>
-        <span class="tech-badge">🧠 Vector DB · ChromaDB</span>
-        <span class="tech-badge">🔗 Orchestration · LangGraph</span>
-        <span class="tech-badge">🐘 Database · PostgreSQL</span>
+<!-- ===== HERO ===== -->
+<header class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <div class="eyebrow">دستیار هوشمند دانش سازمانی · نسخه آزمایشی</div>
+    <h1>Dana</h1>
+    <p class="hero-copy"><strong>دانش سازمانی را از میان اسناد پیدا کنید، پاسخ‌های مستند بگیرید و اطلاعات کلیدی را به ساختارهای قابل بررسی تبدیل کنید.</strong></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#features">مشاهده قابلیت‌ها ↓</a>
+      <a class="btn btn-outline" href="#demo">مشاهده ویدیو محصول ↓</a>
+    </div>
+   </div>
+  </div>
+
+  <!-- Technical indicators -->
+  <div class="hero-stats">
+    <div class="hero-stat"><b>۹۵.۲۷٪</b><span>وفاداری به متن</span></div>
+    <div class="hero-stat"><b>&lt; ۶۰ ثانیه</b><span>سرعت پاسخگویی</span></div>
+    <div class="hero-stat"><b>۹۳.۳۳٪</b><span>دقت استناد</span></div>
+    <div class="hero-stat"><b>&lt; ۱۰,۰۰۰</b><span>سند در پایگاه</span></div>
+  </div>
+
+  <!-- ===== Product screenshot ===== -->
+  <div class="product-stage">
+    <div class="glow"></div>
+    <div class="product-window">
+      <div class="window-top">
+        <span class="traffic"></span><span class="traffic"></span><span class="traffic"></span>
+        <span class="window-label">DANA WORKSPACE / PRODUCT SCREENSHOT</span>
+      </div>
+      <div class="product-shot">
+        <img src="assests/featurs/abstain_chatpage.jpg" alt="Dana — پاسخ‌دهی با شواهد ناکافی (Abstain)" />
       </div>
     </div>
-  </header>
+    <div class="stage-caption">اسکرین‌شات واقعی محصول · حالت Abstain</div>
+  </div>
 
-  <!-- ===== OVERVIEW ===== -->
-  <section id="overview">
-    <div class="container">
-      <div class="section-header">
-        <h2>Overview</h2>
-        <p>Organizations store valuable information across documents and files. Finding relevant information often requires manually searching through multiple sources. Dana aims to simplify this process by combining document management with AI-powered question answering.</p>
+ </div>
+</header>
+
+<!-- ===== PROBLEM ===== -->
+<section class="section intro" id="problem">
+ <div class="wrap intro-grid">
+  <div>
+    <div class="kicker">مسئله‌ای که Dana حل می‌کند</div>
+    <h2>دانش کاری در اسناد پراکنده است و یافتن آن زمان‌بر.</h2>
+    <p>در بسیاری از سازمان‌ها، بخشی از دانش کاری در اسناد، گزارش‌ها و مستندات پراکنده ذخیره شده است. پیدا کردن اطلاعات مرتبط، مرور سوابق و استخراج ارتباط میان موضوعات مختلف می‌تواند زمان‌بر باشد؛ به‌خصوص وقتی افراد برای یافتن پاسخ به جست‌وجوی دستی در چندین سند وابسته‌اند.</p>
+    <div class="intro-quote">«Dana با تمرکز بر دانش مستند سازمان، تلاش می‌کند دسترسی به این اطلاعات و استفاده مجدد از آن‌ها را ساده‌تر کند.»</div>
+  </div>
+  <div class="principles">
+    <div class="principle"><div class="num">۰۱</div><b>جست‌وجو</b><span>پرسش به زبان طبیعی درباره مجموعه اسناد.</span></div>
+    <div class="principle"><div class="num">۰۲</div><b>استناد</b><span>پاسخ مبتنی بر محتوای بازیابی‌شده همراه با ارجاع به منابع.</span></div>
+    <div class="principle"><div class="num">۰۳</div><b>ساختار</b><span>استخراج شواهد متنی.</span></div>
+    <div class="principle"><div class="num">۰۴</div><b>مرور</b><span>مدیریت کتابخانه اسناد و مشاهده اسناد سازمانی.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section features" id="features">
+ <div class="wrap">
+  <div class="section-head">
+    <div class="kicker">Dana چه کاری انجام می‌دهد؟</div>
+    <h2>از اسناد پراکنده تا دانش قابل دسترس.</h2>
+    <p>قابلیت‌های جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد، بارگذاری و مدیریت سطوح دسترسی و اطلاعات در نسخه فعلی پیاده‌سازی شده‌اند.</p>
+  </div>
+  <div class="feature-grid">
+
+    <article class="feature">
+      <div class="feature-art"><span class="badge-num">۱</span></div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۱</div>
+        <h3>جست‌وجو و پرسش‌وپاسخ با اسناد</h3>
+        <p>پرسش درباره محتوای اسناد به زبان طبیعی و دریافت پاسخ مستند.</p>
+        <ul>
+          <li>جست‌وجوی ترکیبی در محتوای اسناد با روش‌های معنایی و واژگانی</li>
+          <li>پرسش درباره محتوای اسناد به زبان طبیعی</li>
+          <li>ارائه پاسخ مبتنی بر محتوای بازیابی‌شده، همراه با ارجاع به منابع</li>
+        </ul>
       </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-art"><span class="badge-num">۲</span></div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۲</div>
+        <h3>استخراج ساختاریافته اطلاعات از اسناد</h3>
+        <p>تبدیل اطلاعات کلیدی اسناد به ساختارهای قابل بررسی.</p>
+        <ul>
+          <li>شناسایی اطلاعات کلیدی مانند پروژه‌ها، تیم‌ها، مسائل، تصمیم‌ها، اقدامات و شاخص‌ها</li>
+          <!-- <li>استخراج ارتباط میان اطلاعات شناسایی‌شده</li> -->
+          <li>ثبت شواهد متنی و محل استخراج اطلاعات در سند</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-art"><span class="badge-num">۳</span></div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۳</div>
+        <h3>سازمان‌دهی و مرور دانش مستند</h3>
+        <p>مدیریت کتابخانه اسناد و مشاهده اطلاعات استخراج‌شده در کتابخانه.</p>
+        <ul>
+          <li>مدیریت کتابخانه اسناد</li>
+          <li>مشاهده اطلاعات استخراج‌شده از اسناد متنی</li>
+          <!-- <li>بررسی ارتباط میان موجودیت‌ها و شواهد متنی مرتبط</li> -->
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-art"><span class="badge-num">۴</span></div>
+      <div class="feature-body">
+        <div class="feature-number">قابلیت ۰۴</div>
+        <h3>پاسخ‌های قابل بررسی</h3>
+        <p>امکان بررسی پاسخ‌ها از طریق ارجاع به منابع و شواهد متنی.</p>
+        <ul>
+          <li>نمایش ارجاع به منابع در جریان‌های کاری پشتیبانی‌شده</li>
+          <li>ثبت شواهد متنی و محل استخراج</li>
+          <li>شفافیت در مسیر رسیدن به پاسخ</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- ===== VALUE ===== -->
+<section class="section value" id="value">
+ <div class="wrap">
+  <div class="section-head">
+    <div class="kicker">چه ارزشی می‌تواند ایجاد کند؟</div>
+    <h2>کاهش جست‌وجوی دستی، دسترسی ساده‌تر، بررسی‌پذیری بیشتر.</h2>
+    <p>Dana تلاش می‌کند بخشی از اطلاعات پراکنده در اسناد را به داده‌های ساختاریافته و قابل مرور تبدیل کند.</p>
+  </div>
+  <div class="value-grid">
+    <div class="value-card">
+      <div class="value-icon">۱</div>
+      <div><h3>کاهش وابستگی به جست‌وجوی دستی</h3><p>یافتن اطلاعات مرتبط بدون مرور دستی چندین سند.</p></div>
     </div>
-  </section>
-
-  <!-- ===== FEATURES ===== -->
-  <section id="features">
-    <div class="container">
-      <div class="section-header">
-        <h2>Current Features</h2>
-        <p>A centralized environment for document management, question answering, and access control.</p>
-      </div>
-
-      <div class="features-grid">
-
-        <!-- Feature 1: Q&A -->
-        <article class="feature-card">
-          <div class="feature-media">
-            <img src="assests/featurs/ans_from_doc.jpg" alt="Document-Based Question Answering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="placeholder" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>ans_from_doc.jpg</span>
-            </div>
-            <span class="badge-num">1</span>
-          </div>
-          <div class="feature-body">
-            <h3>Document-Based Question Answering</h3>
-            <ul>
-              <li>Ask natural-language questions about available documents.</li>
-              <li>Retrieve relevant information from document collections.</li>
-              <li>Generate answers based on retrieved document content.</li>
-              <li>Display source references in supported workflows.</li>
-            </ul>
-            <a href="#demo-video" class="demo-link">Watch demo →</a>
-          </div>
-        </article>
-
-        <!-- Feature 2: Document Management / Dashboard -->
-        <article class="feature-card">
-          <div class="feature-media">
-            <img src="assests/featurs/dashboard.jpg" alt="Document Management Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="placeholder" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>dashboard.jpg</span>
-            </div>
-            <span class="badge-num">2</span>
-          </div>
-          <div class="feature-body">
-            <h3>Document Management &amp; Smart Monitoring</h3>
-            <ul>
-              <li>Upload documents.</li>
-              <li>Browse and manage stored files.</li>
-              <li>Replace and delete documents in supported workflows.</li>
-              <li>Use a centralized document library.</li>
-            </ul>
-            <a href="#gallery" class="demo-link">View screenshots →</a>
-          </div>
-        </article>
-
-        <!-- Feature 3: User Access Management -->
-        <article class="feature-card">
-          <div class="feature-media">
-            <img src="assests/featurs/access_controll.jpg" alt="User Access and Role Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="placeholder" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>access_controll.jpg</span>
-            </div>
-            <span class="badge-num">3</span>
-          </div>
-          <div class="feature-body">
-            <h3>User Access &amp; Usage Management</h3>
-            <ul>
-              <li>Manage user access through the application.</li>
-              <li>Assign roles and permissions per user.</li>
-              <li>Monitor message quotas.</li>
-              <li>Monitor file quotas through the dashboard.</li>
-            </ul>
-            <a href="#gallery" class="demo-link">View screenshots →</a>
-          </div>
-        </article>
-
-      </div>
+    <div class="value-card">
+      <div class="value-icon">۲</div>
+      <div><h3>دسترسی ساده‌تر به اطلاعات مرتبط</h3><p>پرسش به زبان طبیعی و دریافت پاسخ مستند.</p></div>
     </div>
-  </section>
-
-  <!-- ===== DEMO VIDEO ===== -->
-  <section id="demo-video">
-    <div class="container">
-      <div class="section-header">
-        <h2>Demo Video</h2>
-        <p>Watch the RAG chat in action: streaming answers, source chunks, and the usage dashboard for file and message quotas.</p>
-      </div>
-      <div class="video-section">
-        <div class="video-text">
-          <h2>Chat with your documents</h2>
-          <p>In this short demo you can see:</p>
-          <ol>
-            <li>Streaming the answer from the RAG pipeline.</li>
-            <li>Displaying the retrieved chunks and citations.</li>
-            <li>The dashboard showing file and message consumption quotas.</li>
-          </ol>
-          <p>The video is recorded from the actual product UI using the current demo workflows.</p>
-          <a href="#demo" class="btn btn-primary" style="margin-top:12px;">Explore Demo Workflows ↓</a>
-        </div>
-        <div class="video-wrap">
-          <video controls preload="metadata" poster="assests/featurs/chatpage.jpg">
-            <source src="assests/featurs/chat_stream.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-      </div>
+    <div class="value-card">
+      <div class="value-icon">۳</div>
+      <div><h3>امکان بررسی پاسخ‌ها</h3><p>ارجاع به منابع و شواهد متنی برای اعتماد بیشتر.</p></div>
     </div>
-  </section>
+    <!-- <div class="value-card">
+      <div class="value-icon">۴</div>
+      <div><h3>تبدیل اطلاعات پراکنده به داده ساختاریافته</h3><p>موجودیت‌ها، ارتباطات و شواهد قابل مرور در گراف دانش.</p></div>
+    </div> -->
+  </div>
+ </div>
+</section>
 
-  <!-- ===== DEMO SCREENSHOT ===== -->
-  <section id="demo">
-    <div class="container">
-      <div class="demo-section">
-        <div class="demo-text">
-          <h2>Demo</h2>
-          <p>The current demo focuses on the following workflows:</p>
-          <ol>
-            <li>Uploading documents.</li>
-            <li>Managing the document library.</li>
-            <li>Asking questions about document content.</li>
-            <li>Reviewing generated answers and available source references.</li>
-            <li>Managing user access.</li>
-            <li>Monitoring message and file quotas.</li>
-          </ol>
-          <p>A working demo should be used to evaluate the current application behavior.</p>
-          <a href="YOUR_DEMO_URL" class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:12px;">▶ Open Live Demo</a>
-        </div>
-        <div class="demo-preview">
-          <img src="assests/featurs/chatpage.jpg" alt="Dana Demo Preview - Chat Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="placeholder" style="display:none;">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span>chatpage.jpg</span>
-          </div>
-        </div>
-      </div>
+<!-- ===== DEMO ===== -->
+<section class="section demo" id="demo">
+ <div class="wrap">
+  <div class="section-head">
+    <div class="kicker">دموی محصول</div>
+    <h2>جریان‌های کاری فعلی را در عمل ببینید.</h2>
+    <!-- <p>دموی کاری باید برای ارزیابی رفتار واقعی برنامه استفاده شود—نه یک وعده مفهومی.</p> -->
+  </div>
+  <div class="demo-grid">
+    <div class="demo-copy">
+      <h3>دموی فعلی Dana</h3>
+      <p>دامنه دموی فعلی بر جریان‌های کاری اسناد متمرکز است:</p>
+      <ol>
+        <li>بارگذاری سند.</li>
+        <li>مرور و مدیریت کتابخانه اسناد.</li>
+        <li>پرسش درباره محتوای اسناد.</li>
+        <li>بررسی پاسخ‌های تولیدشده و ارجاع به منابع.</li>
+        <li>مدیریت دسترسی کاربران.</li>
+        <li>پایش سهمیه پیام و فایل.</li>
+      </ol>
+      <a class="btn btn-primary" href="https://github.com/fatmhanafow/Enterprise-Knowledge-Management-System.git" target="_blank" rel="noopener">مشاهده دموی محصول در github ↗</a>
     </div>
-  </section>
-
-  <!-- ===== GALLERY ===== -->
-  <section id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2>Screenshots</h2>
-        <p>A visual tour of Dana's key screens and workflows.</p>
-      </div>
-      <div class="gallery-grid">
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/landing_page.jpg" alt="Landing Page" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>landing_page.jpg</div>'" /></div>
-          <div class="g-caption">Landing Page</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/login.jpg" alt="Login" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>login.jpg</div>'" /></div>
-          <div class="g-caption">Login</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/dashboard.jpg" alt="Smart Monitoring Dashboard" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>dashboard.jpg</div>'" /></div>
-          <div class="g-caption">Smart Monitoring Dashboard</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/chatpage.jpg" alt="Chat Page" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>chatpage.jpg</div>'" /></div>
-          <div class="g-caption">Chat Page</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/ans_from_doc.jpg" alt="Answer from Document" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>ans_from_doc.jpg</div>'" /></div>
-          <div class="g-caption">Answer from Document</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/abstain_chatpage.jpg" alt="Abstain / Insufficient Evidence" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>abstain_chatpage.jpg</div>'" /></div>
-          <div class="g-caption">Abstain — Insufficient Evidence</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/access_controll.jpg" alt="Access Control" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>access_controll.jpg</div>'" /></div>
-          <div class="g-caption">Access Control — User Roles</div>
-        </div>
-
-        <div class="gallery-item">
-          <div class="g-img"><img src="assests/featurs/acess_control_doc.jpg" alt="Document Access Control" onerror="this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem\'>acess_control_doc.jpg</div>'" /></div>
-          <div class="g-caption">Document-Level Access Control</div>
-        </div>
-
-      </div>
+    <div class="video-wrap">
+      <video controls preload="metadata">
+        <source src="assests/featurs/chat_stream.mp4" type="video/mp4" />
+      </video>
+      <div class="video-caption">ویدیو از جریان کاری — گفت‌وگو با مدل زبانی، بازیابی قطعات منبع و داشبورد مصرف.</div>
     </div>
-  </section>
+  </div>
+ </div>
+</section>
 
-  <!-- ===== TECH STACK ===== -->
-  <section id="tech">
-    <div class="container">
-      <div class="section-header">
-        <h2>Technology Stack</h2>
-        <p>The core components powering Dana's document intelligence pipeline.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Component</th><th>Technology</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Frontend</td><td><code>React, Vite</code></td></tr>
-            <tr><td>Backend</td><td><code>Python, FastAPI</code></td></tr>
-            <tr><td>Workflow Orchestration</td><td><code>LangGraph</code></td></tr>
-            <tr><td>Vector Database</td><td><code>ChromaDB</code></td></tr>
-            <tr><td>Retrieval</td><td><code>Vector Search + BM25</code></td></tr>
-            <tr><td>Retrieval Fusion</td><td><code>Weighted Reciprocal Rank Fusion (RRF)</code></td></tr>
-            <tr><td>Embedding Model</td><td><code>BGE-M3</code></td></tr>
-            <tr><td>Persian Text Processing</td><td><code>Hazm</code></td></tr>
-          </tbody>
-        </table>
-      </div>
+<!-- ===== STATUS ===== -->
+<section class="section status-sec" id="status">
+ <div class="wrap">
+  <div class="section-head">
+    <div class="kicker">Dana در چه مرحله‌ای است؟</div>
+    <h2>توسعه و ارزیابی قابلیت‌های اولیه.</h2>
+    <!-- <p>قابلیت‌های جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد، استخراج ساختاریافته اطلاعات و نمایش گراف دانش در نسخه فعلی پیاده‌سازی شده‌اند.</p> -->
+  </div>
+  <div class="status-grid">
+    <div class="status-card">
+      <span class="status-pill">موجود در نسخه فعلی</span>
+      <h3>قابلیت‌های موجود</h3>
+      <ul>
+        <li>جست‌وجو و پرسش‌وپاسخ مبتنی بر اسناد</li>
+        <!-- <li>استخراج ساختاریافته اطلاعات از اسناد</li> -->
+        <!-- <li>نمایش گراف دانش</li> -->
+        <li>مدیریت کتابخانه اسناد</li>
+        <li>ارجاع به منابع در جریان‌های کاری پشتیبانی‌شده</li>
+        <li>مدیریت دسترسی کاربران و پایش سهمیه‌ها</li>
+      </ul>
     </div>
-  </section>
+    <div class="status-card caution">
+      <span class="status-pill warn">در حال توسعه</span>
+      <h3>محدوده‌های فعلی</h3>
+      <ul>
+        <li>اتصال عملیاتی به ابزارهای سازمانی</li>
+        <li>استخراج ساختاریافته اطلاعات از اسناد</li>
+        <li>نمایش گراف دانش</li>
+        <li>استخراج خودکار دانش از مکالمات کارکنان</li>
+        <li>اتوماسیون کامل فرایند مدیریت دانش</li>
+        <li>تشخیص خودکار شکاف‌های دانش سازمانی</li>
+        <li>جریان کاری کامل مرور و تأیید دانش</li>
+        <li>چرخه کامل مدیریت دانش سازمانی</li>
+      </ul>
+      <p style="font-size:13px;color:var(--c-1);margin-top:12px">دامنه عملکرد، دقت پاسخ‌ها و استخراج اطلاعات باید متناسب با نوع اسناد و نیاز هر سازمان ارزیابی شود.</p>
+    </div>
+  </div>
+ </div>
+</section>
 
-  <!-- ===== ARCHITECTURE ===== -->
-  <section id="architecture">
-    <div class="container">
-      <div class="section-header">
-        <h2>High-Level Architecture</h2>
-        <p>Agentic RAG pipeline with hybrid retrieval and LLM judging.</p>
-      </div>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>🏗️ System Flow</h3>
-          <ul>
-            <li>React + Vite Frontend → <code>/api/v1</code> → FastAPI Backend</li>
-            <li>JWT / Role Dependencies for auth</li>
-            <li>RAG · File · Workspace Services</li>
-            <li>PostgreSQL for structured data</li>
-            <li>Uploads &amp; caches on disk</li>
-            <li>LangGraph Workflow for orchestration</li>
-            <li>Hybrid Retrieval via ChromaDB + BM25 Cache</li>
-            <li>LLM Provider for generation</li>
-            <li>Background Indexer → Chroma / BM25 / PG</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>🧠 Answer Flow (Agentic RAG)</h3>
-          <ul>
-            <li>User Query → Retrieve (Dense + BM25)</li>
-            <li>Filter by accessible uploads</li>
-            <li>Agent Decision LLM</li>
-            <li>↳ Rewrite → re-retrieve</li>
-            <li>↳ Ask / Request Doc → clarification session</li>
-            <li>↳ Generate → Answer + Citations</li>
-            <li>↳ Insufficient evidence → Abstain</li>
-            <li>LLM Judge → Pass ≥2 metrics → Approved</li>
-            <li>Fail → Abstain</li>
-          </ul>
-        </div>
-      </div>
+<!-- ===== CTA ===== -->
+<section class="section cta" id="cta">
+ <div class="wrap">
+  <div class="cta-box">
+    <div class="kicker">بیایید یک مسئله واقعی را بررسی کنیم</div>
+    <h2>آماده بررسی یک جریان کاری مشخص هستید؟</h2>
+    <p>اگر در سازمان شما دسترسی به سوابق، مستندات و اطلاعات پراکنده دشوار است، می‌توانیم یک جریان کاری مشخص را بررسی کنیم و امکان استفاده از Dana را در همان زمینه ارزیابی کنیم. برای گفت‌وگو، بررسی محصول و ارزیابی امکان اجرای یک پایلوت محدود با ما در ارتباط باشید.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="#">اطلاعات تماس ↗</a>
+      <a class="btn btn-outline" href="#" style="border-color:var(--c-3);color:var(--c-3)">وب‌سایت / دموی محصول ↗</a>
     </div>
-  </section>
+  </div>
+ </div>
+</section>
 
-  <!-- ===== LIMITATIONS ===== -->
-  <section id="limitations">
-    <div class="container">
-      <div class="section-header">
-        <h2>Current Limitations</h2>
-        <p>Dana is an early-stage product. The following capabilities are not currently available as working demo features.</p>
-      </div>
-      <div class="info-grid">
-        <div class="info-card warning">
-          <h3>⚠️ Not Yet Available</h3>
-          <ul>
-            <li>Production-ready integrations with Jira or other enterprise systems.</li>
-            <li>Automatic knowledge extraction from employee conversations.</li>
-            <li>Automated identification of organizational knowledge gaps.</li>
-            <li>A complete knowledge review and approval workflow.</li>
-            <li>Automated knowledge recommendations during decision-making.</li>
-            <li>A complete organizational knowledge management lifecycle.</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>🔒 Security &amp; Deployment</h3>
-          <ul>
-            <li>Authentication and authorization.</li>
-            <li>Document-level access enforcement.</li>
-            <li>Data storage and retention policies.</li>
-            <li>External AI service dependencies and data transfer.</li>
-            <li>Logging and auditability.</li>
-            <li>Backup and recovery.</li>
-            <li>Deployment architecture and operational monitoring.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ROADMAP ===== -->
-  <section id="roadmap">
-    <div class="container">
-      <div class="section-header">
-        <h2>Roadmap</h2>
-        <p>Potential areas for further evaluation and development. Roadmap items are development directions, not currently available features.</p>
-      </div>
-      <div class="features-grid">
-        <div class="info-card">
-          <h3>🎯 Quality</h3>
-          <ul>
-            <li>Improving retrieval and answer quality.</li>
-            <li>Expanding document processing capabilities.</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>🛡️ Control</h3>
-          <ul>
-            <li>Strengthening access control and administration.</li>
-            <li>Improving reliability and operational observability.</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>🔌 Integrations</h3>
-          <ul>
-            <li>Evaluating integrations with organizational systems.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <div class="footer-brand">Dana</div>
-      <p>An early-stage organizational document assistant.</p>
-      <p style="font-size:0.8rem; opacity:0.7; max-width:600px; margin:12px auto 0; color:#c9c2b0;">
-        No license has been specified yet. Do not assume that this repository is open source or that its code may be reused without permission.
-      </p>
-      <div class="built">Built with FastAPI · React · LangGraph · ChromaDB · BM25 · BAAI/bge-m3</div>
-    </div>
-  </footer>
+<!-- ===== FOOTER ===== -->
+<footer>
+ <div class="wrap footer-row">
+  <div>
+    <div class="footer-brand">Dana</div>
+    <p>دستیار هوشمند دانش سازمانی — محصول در مرحله توسعه و ارزیابی اولیه.</p>
+    <p style="font-size:13px;color:var(--c-7)">FastAPI · React · LangGraph · ChromaDB · BM25 · BAAI/bge-m3</p>
+  </div>
+  <div class="disclaimer">دامنه عملکرد، دقت پاسخ‌ها و استخراج اطلاعات باید متناسب با نوع اسناد و نیاز سازمان شما ارزیابی شود.</div>
+ </div>
+</footer>
 
 </body>
 </html>
